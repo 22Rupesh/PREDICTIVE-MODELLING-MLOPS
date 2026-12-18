@@ -38,6 +38,11 @@ def standard_scale(df, exclude_cols=["Outcome"]):
     for col in feature_cols:
         mean = df[col].mean()
         std = df[col].std()
+        if pd.isna(std) or std == 0:
+            # Constant or entirely missing features have no scale. Centering
+            # them keeps the output finite instead of producing NaN/inf.
+            df[col] = 0.0
+            continue
         df[col] = (df[col] - mean) / std
     return df
 
