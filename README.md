@@ -280,6 +280,21 @@ The model pickle (`models/rf_model.pkl`) is tracked in Git, so it deploys seamle
 
 ---
 
+## Testing
+
+The data-cleaning and feature-engineering steps have isolated unit tests that do
+not require DVC, MLflow, or a database:
+
+```bash
+pip install pandas numpy pytest
+python -m pytest -q tests
+```
+
+These tests cover missing-value handling, IQR outlier removal, median
+imputation, and feature scaling (including zero-variance features).
+
+---
+
 ## License
 
 MIT
